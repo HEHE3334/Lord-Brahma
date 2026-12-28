@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANANTA — The Eternal Mysteries</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05040a',
+            indigoDeep: '#0d0b21',
+            gold: {
+              light: '#ffe48a',
+              DEFAULT: '#f5c542',
+              dark: '#b8860b',
+              deep: '#7c5308',
+            },
+            saffron: '#ff8c00',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            sanskrit: ['Noto Serif Devanagari', 'serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold-glow: 0 0 25px rgba(245, 197, 66, 0.35), 0 0 60px rgba(255, 140, 0, 0.15);
+      --gold-border: linear-gradient(135deg, rgba(255,228,138,0.8), rgba(184,134,11,0.25), rgba(245,197,66,0.75));
+    }
+
+    body {
+      background-color: #05040a;
+      color: #f8f1dc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated cosmic canvas behind everything */
+    #cosmic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ornate Golden Glass Panel */
+    .divine-panel {
+      background: linear-gradient(160deg, rgba(16, 13, 36, 0.78) 0%, rgba(8, 6, 18, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 197, 66, 0.32);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(245, 197, 66, 0.06);
+      position: relative;
+    }
+    .divine-panel::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(245, 197, 66, 0.12);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    /* 3D Perspective & Tilt Cards */
+    .tilt-stage {
+      perspective: 1200px;
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 20px 50px rgba(245, 197, 66, 0.22), 0 0 30px rgba(255, 140, 0, 0.18);
+    }
+    .tilt-inner {
+      transform: translateZ(28px);
+    }
+
+    /* Disable 3D tilt when toggled off */
+    body.no-3d .tilt-card {
+      transform: none !important;
+    }
+
+    /* Glowing Golden Text */
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #fff3b8 0%, #f5c542 45%, #c7860a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 14px rgba(245, 197, 66, 0.35));
+    }
+
+    /* Rotating Chakra / Mandala Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(245, 197, 66, 0.65)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 38px rgba(255, 165, 0, 0.95)); transform: scale(1.04); }
+    }
+
+    .spin-slow { animation: spinSlow 60s linear infinite; }
+    .spin-reverse { animation: spinReverse 90s linear infinite; }
+    .om-pulse { animation: pulseGlow 4.5s ease-in-out infinite; }
+
+    /* Ornate Golden Button */
+    .btn-divine {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25) 0%, rgba(255, 140, 0, 0.22) 100%);
+      border: 1px solid rgba(245, 197, 66, 0.7);
+      box-shadow: 0 0 20px rgba(245, 197, 66, 0.25), inset 0 0 12px rgba(255, 228, 138, 0.15);
+      transition: all 0.28s ease;
+    }
+    .btn-divine:hover {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.42) 0%, rgba(255, 140, 0, 0.38) 100%);
+      box-shadow: 0 0 32px rgba(245, 197, 66, 0.5), inset 0 0 18px rgba(255, 228, 138, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #05040a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#b8860b, #f5c542); border-radius: 4px; }
+
+    /* Ornamental Section Divider */
+    .divider-ornate {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .divider-ornate::before,
+    .divider-ornate::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      max-width: 180px;
+      background: linear-gradient(90deg, transparent, rgba(245, 197, 66, 0.7), transparent);
+    }
+
+    /* Modal Animation */
+    .modal-backdrop {
+      background: rgba(3, 2, 8, 0.85);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Animated 3D Cosmic Background Canvas -->
+  <canvas id="cosmic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 border-b border-gold/25 bg-obsidian/75 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center bg-gradient-to-br from-gold/20 to-saffron/10 shadow-[0_0_15px_rgba(245,197,66,0.3)] group-hover:shadow-[0_0_25px_rgba(245,197,66,0.6)] transition">
+            <span class="font-sanskrit text-2xl gold-gradient-text leading-none mt-1">ॐ</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-cinzel text-lg font-bold tracking-[0.18em] gold-gradient-text">ANANTA</span>
+            <span class="block text-[10px] tracking-[0.22em] text-gold-light/70 uppercase">The Eternal Mysteries</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-cinzel tracking-wider text-amber-100/80">
+          <a href="#home" class="hover:text-gold transition">Home</a>
+          <a href="#yugas" class="hover:text-gold transition">Four Yugas</a>
+          <a href="#deities" class="hover:text-gold transition">Deities & Knowledge</a>
+          <a href="#scriptures" class="hover:text-gold transition">Sacred Texts</a>
+          <a href="#mandala3d" class="hover:text-gold transition">3D Mandala</a>
+        </nav>
+
+        <!-- Action Toggles -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="toggle-3d" class="px-3 py-1.5 rounded-full text-xs font-cinzel tracking-wider border border-gold/40 bg-indigoDeep/70 text-gold-light hover:border-gold transition flex items-center gap-1.5" title="Toggle 3D Perspective Tilt">
+            <span class="w-2 h-2 rounded-full bg-gold shadow-[0_0_8px_#f5c542]" id="dot-3d"></span>
+            <span>3D Depth</span>
+          </button>
+          <button id="toggle-sound" class="px-3 py-1.5 rounded-full text-xs font-cinzel tracking-wider border border-gold/40 bg-indigoDeep/70 text-amber-100/80 hover:border-gold hover:text-gold-light transition flex items-center gap-1.5" title="Toggle Sacred Om Resonance">
+            <svg id="icon-sound-off" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+            <svg id="icon-sound-on" class="w-4 h-4 hidden text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            <span class="hidden sm:inline" id="sound-label">Om Drone</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative pt-12 pb-20 lg:pt-16 lg:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Centerpiece Rotating Mandala & Title -->
+        <div class="relative flex flex-col items-center text-center mb-12">
+          <!-- Rotating Sacred Golden Chakra SVG -->
+          <div class="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center mb-6">
+            <svg class="absolute inset-0 w-full h-full spin-slow opacity-70" viewBox="0 0 240 240" fill="none">
+              <circle cx="120" cy="120" r="112" stroke="#f5c542" stroke-width="0.8" stroke-dasharray="4 6" />
+              <circle cx="120" cy="120" r="98" stroke="#f5c542" stroke-width="1.2" opacity="0.7" />
+              <circle cx="120" cy="120" r="76" stroke="#ff8c00" stroke-width="0.8" opacity="0.6" />
+              <!-- 12 Lotus Petals / Spoke Rays -->
+              <g stroke="#f5c542" stroke-width="0.8" opacity="0.75">
+                <path d="M120 8 L128 32 L120 26 L112 32 Z" />
+                <path d="M120 232 L128 208 L120 214 L112 208 Z" />
+                <path d="M8 120 L32 128 L26 120 L32 112 Z" />
+                <path d="M232 120 L208 128 L214 120 L208 112 Z" />
+                <line x1="120" y1="22" x2="120" y2="218" opacity="0.25"/>
+                <line x1="22" y1="120" x2="218" y2="120" opacity="0.25"/>
+                <line x1="51" y1="51" x2="189" y2="189" opacity="0.25"/>
+                <line x1="189" y1="51" x2="51" y2="189" opacity="0.25"/>
+              </g>
+            </svg>
+            <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] spin-reverse opacity-60" viewBox="0 0 200 200" fill="none">
+              <polygon points="100,15 173,142 27,142" stroke="#ffe48a" stroke-width="0.9" />
+              <polygon points="100,185 27,58 173,58" stroke="#f5c542" stroke-width="0.9" />
+              <circle cx="100" cy="100" r="46" stroke="#f5c542" stroke-width="1" />
+            </svg>
+            <!-- Glowing Center Om -->
+            <div class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-amber-500/20 via-obsidian/80 to-indigoDeep/90 border border-gold/70 flex items-center justify-center shadow-[0_0_45px_rgba(245,197,66,0.45)]">
+              <span class="font-sanskrit text-5xl sm:text-6xl gold-gradient-text om-pulse select-none mt-2">ॐ</span>
+            </div>
+          </div>
+
+          <p class="font-sanskrit text-base sm:text-lg text-gold-light/90 tracking-wider mb-3">
+            ॥ यतो धर्मस्ततो जयः ॥ <span class="font-body text-xs sm:text-sm text-amber-200/70 ml-2">— Where there is Dharma, there is Victory</span>
+          </p>
+
+          <h1 class="font-cinzel text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[0.14em] gold-gradient-text mb-3">
+            ANANTA
+          </h1>
+          <p class="font-cormorant italic text-2xl sm:text-3xl text-amber-100/95 tracking-wide mb-3">
+            The Eternal Mysteries
+          </p>
+          <p class="max-w-2xl text-sm sm:text-base text-amber-100/70 mb-8 leading-relaxed">
+            Explore the infinite wisdom of Hindu philosophy, sacred cosmology, divine realms, and the eternal wheel of time through an interactive 3D celestial sanctuary.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="#deities" class="btn-divine px-8 py-3.5 rounded-full font-cinzel text-sm tracking-[0.18em] text-gold-light uppercase flex items-center gap-2">
+              <span>Enter the Divine Realm</span>
+              <span>→</span>
+            </a>
+            <a href="#mandala3d" class="px-7 py-3.5 rounded-full font-cinzel text-sm tracking-[0.16em] border border-gold/30 bg-indigoDeep/60 text-amber-100/90 hover:border-gold/70 hover:text-gold-light transition uppercase">
+              3D Sacred Mandala
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Dual Feature Grid: Krishna Quote + Live Kali Yuga Countdown Timer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch tilt-stage">
+
+          <!-- Left: Lord Krishna Quote Card -->
+          <div class="lg:col-span-4 divine-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between tilt-card">
+            <div class="tilt-inner">
+              <div class="flex items-center gap-2 text-gold/80 text-xs font-cinzel tracking-[0.2em] uppercase mb-4">
+                <span>✦</span>
+                <span>Eternal Wisdom</span>
+              </div>
+              <blockquote class="font-cormorant italic text-2xl sm:text-[26px] leading-snug text-amber-50/95 mb-5">
+                “This universe is not just a creation, but a divine play (Lila) of the Supreme.”
+              </blockquote>
+              <p class="font-cinzel text-sm tracking-widest text-gold uppercase">— Lord Krishna</p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gold/20 flex items-center justify-between text-xs text-amber-200/70">
+              <span class="font-sanskrit text-base text-gold-light">ॐ तत् सत्</span>
+              <span>Bhagavad Gita Essence</span>
+            </div>
+          </div>
+
+          <!-- Right: LIVE KALI YUGA COUNTDOWN TIMER -->
+          <div class="lg:col-span-8 divine-panel rounded-2xl p-6 sm:p-8 tilt-card relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-saffron/10 blur-3xl pointer-events-none"></div>
+            <div class="tilt-inner relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="inline-flex items-center gap-2 text-[11px] font-cinzel tracking-[0.22em] text-saffron uppercase mb-1">
+                    <span class="w-2 h-2 rounded-full bg-saffron animate-ping"></span>
+                    Live Cosmic Clock • Chakra of Time
+                  </span>
+                  <h2 class="font-cinzel text-xl sm:text-2xl font-bold gold-gradient-text tracking-wider">
+                    Time Remaining in Kali Yuga
+                  </h2>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-cinzel border border-gold/30 bg-obsidian/60 text-gold-light">
+                  End: ~428,899 CE
+                </span>
+              </div>
+
+              <!-- Countdown Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 my-5" id="kali-timer">
+                <div class="rounded-xl bg-obsidian/70 border border-gold/30 p-3 text-center">
+                  <div id="ky-years" class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text tabular-nums">423,772</div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-amber-200/70 mt-1">Years</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-gold/30 p-3 text-center">
+                  <div id="ky-days" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 tabular-nums">000</div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-amber-200/70 mt-1">Days</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-gold/30 p-3 text-center">
+                  <div id="ky-hours" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 tabular-nums">00</div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-amber-200/70 mt-1">Hours</div>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 border border-gold/30 p-3 text-center">
+                  <div id="ky-minutes" class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-100 tabular-nums">00</div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-amber-200/70 mt-1">Minutes</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 rounded-xl bg-obsidian/70 border border-saffron/50 p-3 text-center shadow-[0_0_20px_rgba(255,140,0,0.18)]">
+                  <div id="ky-seconds" class="font-cinzel text-2xl sm:text-3xl font-bold text-saffron tabular-nums">00</div>
+                  <div class="text-[10px] tracking-[0.2em] uppercase text-amber-200/70 mt-1">Seconds</div>
+                </div>
+              </div>
+
+              <!-- Cycle Progress Bar -->
+              <div class="mb-3">
+                <div class="flex justify-between text-xs text-amber-200/80 mb-1.5">
+                  <span>Epoch Elapsed: <strong id="ky-elapsed-years" class="text-gold-light">5,127</strong> / 432,000 Solar Years</span>
+                  <span class="font-cinzel text-gold font-semibold" id="ky-percent">1.1869%</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-obsidian border border-gold/25 overflow-hidden">
+                  <div id="ky-progress-bar" class="h-full rounded-full bg-gradient-to-r from-saffron via-gold to-gold-light shadow-[0_0_12px_rgba(245,197,66,0.7)]" style="width: 1.1869%;"></div>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-amber-100/60 leading-relaxed">
+                Calculated dynamically from the traditional Puranic & Siddhantic epoch beginning at midnight of February 17–18, 3102 BCE (total span: 432,000 solar years). After Kali Yuga completes, the cosmic wheel turns back to Satya Yuga.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE FOUR YUGAS (CHAKRA OF TIME) -->
+    <section id="yugas" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <div class="divider-ornate text-gold text-xs font-cinzel tracking-[0.28em] uppercase mb-3">
+            <span>The Great Cycle</span>
+          </div>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wider mb-3">
+            The Four Yugas
+          </h2>
+          <p class="text-amber-100/70 max-w-2xl mx-auto text-sm sm:text-base">
+            In Hindu cosmology, time is not linear but cyclical — a grand wheel (Mahayuga) spanning 4,320,000 solar years across four distinct ages of consciousness.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive Yuga Selector Wheel -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <button data-yuga="satya" class="yuga-btn divine-panel rounded-2xl p-5 text-left border-gold/70 bg-gold/10 transition hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span>
+                <span class="text-[10px] font-cinzel uppercase tracking-widest text-gold-light/80">Golden Age</span>
+              </div>
+              <h3 class="font-cinzel text-lg font-bold text-gold-light">Satya Yuga</h3>
+              <p class="text-xs text-amber-200/70 mt-1">1,728,000 Years</p>
+            </button>
+
+            <button data-yuga="treta" class="yuga-btn divine-panel rounded-2xl p-5 text-left opacity-80 hover:opacity-100 transition hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+                <span class="text-[10px] font-cinzel uppercase tracking-widest text-emerald-300">Silver Age</span>
+              </div>
+              <h3 class="font-cinzel text-lg font-bold text-amber-100">Treta Yuga</h3>
+              <p class="text-xs text-amber-200/70 mt-1">1,296,000 Years</p>
+            </button>
+
+            <button data-yuga="dvapara" class="yuga-btn divine-panel rounded-2xl p-5 text-left opacity-80 hover:opacity-100 transition hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-3 h-3 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
+                <span class="text-[10px] font-cinzel uppercase tracking-widest text-sky-300">Bronze Age</span>
+              </div>
+              <h3 class="font-cinzel text-lg font-bold text-amber-100">Dvapara Yuga</h3>
+              <p class="text-xs text-amber-200/70 mt-1">864,000 Years</p>
+            </button>
+
+            <button data-yuga="kali" class="yuga-btn divine-panel rounded-2xl p-5 text-left opacity-80 hover:opacity-100 transition hover:-translate-y-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500 shadow-[0_0_12px_#f43f5e]"></span>
+                <span class="text-[10px] font-cinzel uppercase tracking-widest text-rose-300">Current Age</span>
+              </div>
+              <h3 class="font-cinzel text-lg font-bold text-amber-100">Kali Yuga</h3>
+              <p class="text-xs text-amber-200/70 mt-1">432,000 Years</p>
+            </button>
+          </div>
+
+          <!-- Dynamic Yuga Knowledge Panel -->
+          <div class="lg:col-span-7 divine-panel rounded-3xl p-6 sm:p-8" id="yuga-detail-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DEITIES & DIVINE KNOWLEDGE VAULT -->
+    <section id="deities" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-14">
+          <div class="divider-ornate text-gold text-xs font-cinzel tracking-[0.28em] uppercase mb-3">
+            <span>Divine Knowledge Vault</span>
+          </div>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wider mb-3">
+            Deities & Realms
+          </h2>
+          <p class="text-amber-100/70 max-w-2xl mx-auto text-sm sm:text-base">
+            Hover to feel the 3D celestial perspective. Click any deity to unlock sacred iconography, mantras, legends, and timeless philosophical teachings.
+          </p>
+        </div>
+
+        <div id="deities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 tilt-stage">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SACRED TEXTS & COSMIC MYSTERIES -->
+    <section id="scriptures" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <div class="divider-ornate text-gold text-xs font-cinzel tracking-[0.28em] uppercase mb-3">
+            <span>Shruti & Smriti</span>
+          </div>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wider mb-3">
+            Sacred Texts & Cosmic Mysteries
+          </h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8" id="scripture-tabs">
+          <button data-tab="vedas" class="tab-btn btn-divine px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider text-gold-light uppercase">The Four Vedas</button>
+          <button data-tab="gita" class="tab-btn px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider border border-gold/25 bg-indigoDeep/60 text-amber-100/80 hover:border-gold/60 transition uppercase">Bhagavad Gita</button>
+          <button data-tab="upanishads" class="tab-btn px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider border border-gold/25 bg-indigoDeep/60 text-amber-100/80 hover:border-gold/60 transition uppercase">The Upanishads</button>
+          <button data-tab="mysteries" class="tab-btn px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider border border-gold/25 bg-indigoDeep/60 text-amber-100/80 hover:border-gold/60 transition uppercase">Cosmic Mysteries</button>
+        </div>
+
+        <!-- Tab Content Box -->
+        <div id="scripture-content" class="divine-panel rounded-3xl p-6 sm:p-10 min-h-[300px]">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE 3D SACRED MANDALA CANVAS -->
+    <section id="mandala3d" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+          <div class="divider-ornate text-gold text-xs font-cinzel tracking-[0.28em] uppercase mb-3">
+            <span>Interactive Geometry</span>
+          </div>
+          <h2 class="font-cinzel text-3xl sm:text-5xl font-bold gold-gradient-text tracking-wider mb-3">
+            3D Sacred Mandala
+          </h2>
+          <p class="text-amber-100/70 max-w-xl mx-auto text-sm">
+            Drag to rotate the cosmic Sri Yantra & orbiting golden starfield in 3D space. Scroll or use controls to zoom.
+          </p>
+        </div>
+
+        <div class="divine-panel rounded-3xl overflow-hidden relative">
+          <canvas id="mandala-canvas" class="w-full h-[420px] sm:h-[500px] block cursor-grab active:cursor-grabbing"></canvas>
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 px-4 py-2 rounded-full bg-obsidian/80 border border-gold/30 backdrop-blur-md text-xs font-cinzel text-gold-light">
+            <span>Drag to Rotate</span>
+            <span class="opacity-40">|</span>
+            <button id="mandala-reset" class="hover:text-white transition">Reset View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-gold/25 bg-obsidian/90 py-10 px-4 text-center">
+      <div class="max-w-4xl mx-auto">
+        <p class="font-cinzel text-base sm:text-lg tracking-[0.2em] gold-gradient-text mb-3">
+          ॐ &nbsp;|&nbsp; Eternal Wisdom. Infinite Peace. &nbsp;|&nbsp; ॐ
+        </p>
+        <p class="text-xs text-amber-100/55 leading-relaxed">
+          ANANTA — The Eternal Mysteries is an artistic, educational tribute inspired by traditional Hindu philosophy, mythology, and Puranic cosmology.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- DEITY KNOWLEDGE MODAL -->
+  <div id="deity-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div class="divine-panel rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-10 relative border-gold/60 shadow-[0_0_60px_rgba(245,197,66,0.28)]">
+      <button id="close-modal" class="absolute top-5 right-5 w-10 h-10 rounded-full border border-gold/40 bg-obsidian/80 text-gold-light hover:bg-gold/20 transition flex items-center justify-center text-xl" aria-label="Close modal">
+        ×
+      </button>
+      <div id="modal-body">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. BACKGROUND 3D PARALLAX COSMIC CANVAS (Starfield + Nebula)
+       ========================================================= */
+    const bgCanvas = document.getElementById('cosmic-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgW = bgCanvas.width = window.innerWidth;
+    let bgH = bgCanvas.height = window.innerHeight;
+    let mouseX = 0, mouseY = 0;
+
+    window.addEventListener('resize', () => {
+      bgW = bgCanvas.width = window.innerWidth;
+      bgH = bgCanvas.height = window.innerHeight;
+    });
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / bgW - 0.5) * 2;
+      mouseY = (e.clientY / bgH - 0.5) * 2;
+    });
+
+    const stars = Array.from({ length: 180 }, () => ({
+      x: (Math.random() - 0.5) * bgW * 1.4,
+      y: (Math.random() - 0.5) * bgH * 1.4,
+      z: Math.random() * 1000 + 50,
+      size: Math.random() * 1.8 + 0.5,
+      color: Math.random() > 0.72 ? '#ffe48a' : (Math.random() > 0.5 ? '#c8d6ff' : '#ffb86c')
+    }));
+
+    function drawCosmicBg(time) {
+      bgCtx.fillStyle = '#05040a';
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      // Soft nebula glows
+      const g1 = bgCtx.createRadialGradient(bgW * 0.2, bgH * 0.25, 20, bgW * 0.2, bgH * 0.25, bgW * 0.48);
+      g1.addColorStop(0, 'rgba(72, 42, 130, 0.28)');
+      g1.addColorStop(1, 'transparent');
+      bgCtx.fillStyle = g1;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      const g2 = bgCtx.createRadialGradient(bgW * 0.8, bgH * 0.65, 20, bgW * 0.8, bgH * 0.65, bgW * 0.45);
+      g2.addColorStop(0, 'rgba(212, 130, 20, 0.16)');
+      g2.addColorStop(1, 'transparent');
+      bgCtx.fillStyle = g2;
+      bgCtx.fillRect(0, 0, bgW, bgH);
+
+      const cx = bgW / 2 - mouseX * 30;
+      const cy = bgH / 2 - mouseY * 20;
+
+      for (const s of stars) {
+        s.z -= 0.45;
+        if (s.z <= 10) s.z = 1000;
+        const k = 420 / s.z;
+        const px = s.x * k + cx;
+        const py = s.y * k + cy;
+        if (px < 0 || px > bgW || py < 0 || py > bgH) continue;
+        const alpha = Math.min(1, (1 - s.z / 1000) * 1.2);
+        bgCtx.beginPath();
+        bgCtx.arc(px, py, s.size * k * 0.65, 0, Math.PI * 2);
+        bgCtx.fillStyle = s.color;
+        bgCtx.globalAlpha = alpha * (0.7 + 0.3 * Math.sin(time * 0.002 + s.x));
+        bgCtx.fill();
+      }
+      bgCtx.globalAlpha = 1;
+      requestAnimationFrame(drawCosmicBg);
+    }
+    requestAnimationFrame(drawCosmicBg);
+
+    /* =========================================================
+       2. LIVE KALI YUGA COUNTDOWN TIMER
+       Traditional Epoch: Midnight Feb 17–18, 3102 BCE (Julian/Astronomical year -3101)
+       Total Duration: 432,000 solar years
+       ========================================================= */
+    const KALI_DURATION_YEARS = 432000;
+    const AVG_YEAR_MS = 365.24219 * 24 * 60 * 60 * 1000;
+
+    function updateKaliYugaTimer() {
+      const now = new Date();
+      // Astronomical year -3101 represents 3102 BCE
+      const epochDate = new Date(Date.UTC(-3101, 1, 18, 0, 0, 0));
+      const elapsedMs = now.getTime() - epochDate.getTime();
+      const totalDurationMs = KALI_DURATION_YEARS * AVG_YEAR_MS;
+      const remainingMs = Math.max(0, totalDurationMs - elapsedMs);
+
+      const yearsRem = Math.floor(remainingMs / AVG_YEAR_MS);
+      const afterYearsMs = remainingMs - yearsRem * AVG_YEAR_MS;
+      const daysRem = Math.floor(afterYearsMs / (24 * 60 * 60 * 1000));
+      const hoursRem = Math.floor((afterYearsMs / (60 * 60 * 1000)) % 24);
+      const minsRem = Math.floor((afterYearsMs / (60 * 1000)) % 60);
+      const secsRem = Math.floor((afterYearsMs / 1000) % 60);
+
+      const elapsedYears = Math.floor(elapsedMs / AVG_YEAR_MS);
+      const pctElapsed = (elapsedMs / totalDurationMs) * 100;
+
+      document.getElementById('ky-years').textContent = yearsRem.toLocaleString();
+      document.getElementById('ky-days').textContent = String(daysRem).padStart(3, '0');
+      document.getElementById('ky-hours').textContent = String(hoursRem).padStart(2, '0');
+      document.getElementById('ky-minutes').textContent = String(minsRem).padStart(2, '0');
+      document.getElementById('ky-seconds').textContent = String(secsRem).padStart(2, '0');
+      document.getElementById('ky-elapsed-years').textContent = elapsedYears.toLocaleString();
+      document.getElementById('ky-percent').textContent = pctElapsed.toFixed(4) + '%';
+      document.getElementById('ky-progress-bar').style.width = Math.min(100, pctElapsed).toFixed(4) + '%';
+    }
+    updateKaliYugaTimer();
+    setInterval(updateKaliYugaTimer, 1000);
+
+    /* =========================================================
+       3. THE FOUR YUGAS DATA & EXPLORER
+       ========================================================= */
+    const yugaData = {
+      satya: {
+        name: 'Satya Yuga (Krita Yuga)',
+        badge: 'Golden Age of Truth',
+        color: 'text-amber-300',
+        duration: '1,728,000 Solar Years (4 × 432,000)',
+        dharma: '100% — Four Pillars Standing',
+        avatars: 'Matsya, Kurma, Varaha, Narasimha',
+        practice: 'Dhyana (Deep Meditation)',
+        desc: 'The luminous dawn of humanity where truth, compassion, serenity, and cosmic harmony reign supreme. Humanity perceives the Divine directly within all beings, free from ego or discord.'
+      },
+      treta: {
+        name: 'Treta Yuga',
+        badge: 'Silver Age of Dharma',
+        color: 'text-emerald-300',
+        duration: '1,296,000 Solar Years (3 × 432,000)',
+        dharma: '75% — Three Pillars Standing',
+        avatars: 'Vamana, Parashurama, Lord Rama',
+        practice: 'Yajna (Sacred Fire Rituals & Selfless Sacrifice)',
+        desc: 'An age of noble kingdoms, unwavering duty, and the epic Ramayana. As humanity begins to feel subtle desires, sacred vows and righteous leadership sustain harmony across the realms.'
+      },
+      dvapara: {
+        name: 'Dvapara Yuga',
+        badge: 'Bronze Age of Transition',
+        color: 'text-sky-300',
+        duration: '864,000 Solar Years (2 × 432,000)',
+        dharma: '50% — Two Pillars Standing',
+        avatars: 'Lord Krishna & Balarama',
+        practice: 'Archana (Temple Worship & Devotional Service)',
+        desc: 'The era of the Mahabharata and the eternal Song of God, the Bhagavad Gita. Duality grows sharper, compelling seekers to discriminate between illusion and eternal truth.'
+      },
+      kali: {
+        name: 'Kali Yuga',
+        badge: 'Current Age of Darkness & Awakening',
+        color: 'text-rose-300',
+        duration: '432,000 Solar Years (1 × 432,000)',
+        dharma: '25% — One Pillar Standing (Truth)',
+        avatars: 'Kalki (Yet to Appear at the Cycle’s Close)',
+        practice: 'Nama Smarana & Bhakti (Chanting & Pure Devotion)',
+        desc: 'Our present cosmic age marked by rapid change, distraction, and illusion — yet blessed with a rare spiritual gift: even a spark of sincere devotion and remembrance brings liberation swiftly.'
+      }
+    };
+
+    function renderYuga(key) {
+      const y = yugaData[key];
+      document.getElementById('yuga-detail-panel').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-cinzel tracking-[0.2em] uppercase ${y.color}">${y.badge}</span>
+          <span class="px-3 py-1 rounded-full text-[11px] border border-gold/30 bg-obsidian/70 text-gold-light">${y.duration}</span>
+        </div>
+        <h3 class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text mb-4">${y.name}</h3>
+        <p class="text-amber-100/80 text-sm sm:text-base leading-relaxed mb-6">${y.desc}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-gold/20">
+          <div>
+            <div class="text-[10px] font-cinzel tracking-[0.18em] text-gold/70 uppercase mb-1">Dharma Integrity</div>
+            <div class="text-sm font-medium text-amber-50">${y.dharma}</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-cinzel tracking-[0.18em] text-gold/70 uppercase mb-1">Avatars of Vishnu</div>
+            <div class="text-sm font-medium text-amber-50">${y.avatars}</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-cinzel tracking-[0.18em] text-gold/70 uppercase mb-1">Prescribed Practice</div>
+            <div class="text-sm font-medium text-amber-50">${y.practice}</div>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.yuga-btn').forEach(btn => {
+        const active = btn.dataset.yuga === key;
+        btn.classList.toggle('border-gold/70', active);
+        btn.classList.toggle('bg-gold/10', active);
+        btn.classList.toggle('opacity-80', !active);
+      });
+    }
+    document.querySelectorAll('.yuga-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderYuga(btn.dataset.yuga));
+    });
+    renderYuga('satya');
+
+    /* =========================================================
+       4. DEITIES & DIVINE KNOWLEDGE VAULT
+       ========================================================= */
+    const deities = [
+      {
+        id: 'brahma', name: 'Lord Brahma', role: 'The Cosmic Creator', symbol: '🪷', realm: 'Satya Loka',
+        mantra: 'ॐ वेदात्मनाय विद्महे हिरण्यगर्भाय धीमहि तन्नो ब्रह्म प्रचोदयात्',
+        translit: 'Om Vedatmanaya Vidmahe Hiranyagarbhaya Dhimahi Tanno Brahma Prachodayat',
+        meaning: 'May we meditate upon the Lord of the Vedas, born of the golden cosmic womb; may Brahma illuminate our intellect.',
+        iconography: 'Four heads gazing in the four cardinal directions symbolizing the four Vedas; seated upon a radiant pink lotus emerging from Vishnu’s navel; holds the Vedas, water pot (kamandalu), and prayer beads.',
+        philosophy: 'Creation is not manufactured from nothingness, but unfolds as sacred knowledge (Veda) taking form within cosmic awareness.',
+        legend: 'At the dawn of every Kalpa, Brahma awakens upon the lotus to structure time, space, and the celestial realms.'
+      },
+      {
+        id: 'vishnu', name: 'Lord Vishnu', role: 'The Preserver', symbol: '🐚', realm: 'Vaikuntha',
+        mantra: 'ॐ नमो भगवते वासुदेवाय',
+        translit: 'Om Namo Bhagavate Vasudevaya',
+        meaning: 'I bow to the Supreme Lord Vasudeva, who dwells within all beings and pervades the universe.',
+        iconography: 'Infinite sky-blue complexion reclining on Shesha Nag (the serpent of eternity). Holds the conch (Panchajanya), discus (Sudarshana Chakra), mace (Kaumodaki), and lotus (Padma).',
+        philosophy: 'Whenever Dharma declines, the Divine descends (Dashavatara: Matsya, Kurma, Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna, Buddha, Kalki) to restore cosmic balance.',
+        legend: 'Resting peacefully on the Milky Ocean (Kshira Sagara) between cosmic cycles, Vishnu dreams the universe into harmonious order.'
+      },
+      {
+        id: 'shiva', name: 'Lord Shiva', role: 'Destroyer & Cosmic Dancer', symbol: '🔱', realm: 'Mount Kailash',
+        mantra: 'ॐ नमः शिवाय',
+        translit: 'Om Namah Shivaya',
+        meaning: 'I bow to the auspicious inner Self, the supreme consciousness of Lord Shiva.',
+        iconography: 'The crescent moon crowns his matted locks, the Ganges flows from his hair, the third eye perceives beyond time, and the Trishul (trident) balances creation, preservation, and dissolution.',
+        philosophy: 'Destruction is renewal. As Nataraja performing the Tandava, Shiva dissolves illusion so pure consciousness may shine anew.',
+        legend: 'During the Samudra Manthana (Churning of the Ocean), Shiva drank the deadly Halahala poison to save all realms, turning his throat radiant blue (Neelakantha).'
+      },
+      {
+        id: 'ganesha', name: 'Lord Ganesha', role: 'Remover of Obstacles', symbol: '🐘', realm: 'Ganesha Loka',
+        mantra: 'ॐ गं गणपतये नमः',
+        translit: 'Om Gam Ganapataye Namaha',
+        meaning: 'Salutations to Lord Ganesha, the remover of all obstacles and bestower of wisdom.',
+        iconography: 'Elephant head signifying supreme intellect and memory; large ears to listen deeply; small eyes of sharp focus; broken tusk representing sacrifice for higher knowledge.',
+        philosophy: 'Before beginning any sacred endeavor, align intellect with humility and grace—every obstacle transforms into a stepping stone.',
+        legend: 'Ganesha famously broke off his own tusk to transcribe the Mahabharata as Sage Vyasa dictated it without pause.'
+      },
+      {
+        id: 'durga', name: 'Goddess Durga', role: 'The Power of Shakti', symbol: '🦁', realm: 'Manidvipa',
+        mantra: 'ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे',
+        translit: 'Om Aim Hrim Klim Chamundayai Vichche',
+        meaning: 'Invocation of the supreme primordial energy (Shakti) that dissolves negativity and awakens fearlessness.',
+        iconography: 'Ten radiant arms carrying celestial weapons gifted by every deity, riding a fearless lion—symbolizing complete mastery over ego, anger, and illusion.',
+        philosophy: 'Divine feminine energy (Shakti) is the animating power of the cosmos; courage married with compassion conquers all darkness.',
+        legend: 'Emerging from the combined radiance of the gods, Durga defeated Mahishasura after nine nights of cosmic battle, celebrated as Navaratri.'
+      },
+      {
+        id: 'lakshmi', name: 'Goddess Lakshmi', role: 'Prosperity & Abundance', symbol: '✨', realm: 'Vaikuntha',
+        mantra: 'ॐ श्रीं महालक्ष्म्यै नमः',
+        translit: 'Om Shrim Mahalakshmyai Namaha',
+        meaning: 'I bow to the Supreme Goddess Lakshmi, embodiment of grace, fortune, and spiritual wealth.',
+        iconography: 'Seated on a blooming golden lotus, showering golden coins symbolizing both material abundance and the deeper wealth of virtue, peace, and wisdom.',
+        philosophy: 'True prosperity flourishes only where gratitude, cleanliness, honesty, and generosity dwell.',
+        legend: 'Born from the shimmering waves of the Milky Ocean during the Samudra Manthana, Lakshmi chose Lord Vishnu as her eternal consort.'
+      },
+      {
+        id: 'krishna', name: 'Lord Krishna', role: 'The Guide of Life', symbol: '🦚', realm: 'Goloka Vrindavan',
+        mantra: 'हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे',
+        translit: 'Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare',
+        meaning: 'O Divine Lord of Infinite Joy and Supreme Energy, awaken pure love within my heart.',
+        iconography: 'Crowned with a peacock feather, playing the enchanting flute (Vamshi) that draws every soul toward divine harmony.',
+        philosophy: 'The Bhagavad Gita reveals the three paths of Yoga: Karma (selfless action), Bhakti (loving devotion), and Jnana (illuminated wisdom).',
+        legend: 'On the battlefield of Kurukshetra, Krishna revealed his cosmic Universal Form (Vishvarupa) to Arjuna, teaching him to act without attachment to fear or reward.'
+      }
+    ];
+
+    const deitiesGrid = document.getElementById('deities-grid');
+    deities.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'divine-panel rounded-2xl p-6 flex flex-col justify-between tilt-card group cursor-pointer';
+      card.innerHTML = `
+        <div class="tilt-inner">
+          <div class="w-16 h-16 rounded-full border border-gold/50 bg-gradient-to-br from-gold/20 to-saffron/10 flex items-center justify-center text-3xl mb-5 shadow-[0_0_20px_rgba(245,197,66,0.2)] group-hover:scale-110 transition">
+            ${d.symbol}
+          </div>
+          <span class="text-[10px] font-cinzel tracking-[0.2em] uppercase text-gold/80">${d.realm}</span>
+          <h3 class="font-cinzel text-xl font-bold gold-gradient-text mt-1">${d.name}</h3>
+          <p class="text-xs text-amber-200/75 mt-1 mb-4">${d.role}</p>
+          <p class="text-xs text-amber-100/65 line-clamp-3 leading-relaxed">${d.philosophy}</p>
+        </div>
+        <button class="tilt-inner mt-6 w-full py-2.5 rounded-full text-xs font-cinzel tracking-[0.18em] uppercase border border-gold/40 bg-obsidian/60 text-gold-light group-hover:bg-gold/20 group-hover:border-gold transition">
+          Explore →
+        </button>
+      `;
+      card.addEventListener('click', () => openDeityModal(d));
+      deitiesGrid.appendChild(card);
+    });
+
+    const modal = document.getElementById('deity-modal');
+    const modalBody = document.getElementById('modal-body');
+    function openDeityModal(d) {
+      modalBody.innerHTML = `
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-full border border-gold/60 bg-gold/10 flex items-center justify-center text-4xl shrink-0">${d.symbol}</div>
+          <div>
+            <span class="text-xs font-cinzel tracking-[0.22em] text-saffron uppercase">${d.realm} • ${d.role}</span>
+            <h3 class="font-cinzel text-2xl sm:text-3xl font-bold gold-gradient-text">${d.name}</h3>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-obsidian/80 border border-gold/30 p-5 mb-6 text-center">
+          <div class="text-[10px] font-cinzel tracking-[0.22em] text-gold/70 uppercase mb-2">Sacred Mantra</div>
+          <p class="font-sanskrit text-xl sm:text-2xl text-gold-light mb-2">${d.mantra}</p>
+          <p class="text-xs italic text-amber-200/80 mb-1">${d.translit}</p>
+          <p class="text-xs text-amber-100/65">“${d.meaning}”</p>
+        </div>
+        <div class="space-y-4 text-sm text-amber-100/85 leading-relaxed">
+          <div>
+            <h4 class="font-cinzel text-gold text-xs tracking-[0.18em] uppercase mb-1">Iconography & Symbolism</h4>
+            <p>${d.iconography}</p>
+          </div>
+          <div>
+            <h4 class="font-cinzel text-gold text-xs tracking-[0.18em] uppercase mb-1">Philosophical Essence</h4>
+            <p>${d.philosophy}</p>
+          </div>
+          <div>
+            <h4 class="font-cinzel text-gold text-xs tracking-[0.18em] uppercase mb-1">Key Sacred Legend</h4>
+            <p>${d.legend}</p>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    document.getElementById('close-modal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* =========================================================
+       5. SACRED TEXTS & COSMIC MYSTERIES TABS
+       ========================================================= */
+    const scriptureContent = {
+      vedas: `
+        <h3 class="font-cinzel text-2xl font-bold gold-gradient-text mb-4">The Four Vedas (Apaurusheya Wisdom)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light font-semibold mb-1">Rig Veda</h4>
+            <p class="text-amber-100/75">The oldest scripture of humanity, containing over 1,000 hymns celebrating cosmic order (Rta), fire, dawn, and the unity of Truth: “Ekam Sat Vipra Bahudha Vadanti.”</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light font-semibold mb-1">Yajur Veda</h4>
+            <p class="text-amber-100/75">The Veda of sacred action and ritual alignment, harmonizing human intent with cosmic rhythms.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light font-semibold mb-1">Sama Veda</h4>
+            <p class="text-amber-100/75">The Veda of sacred melodies and chanting, laying the spiritual foundation for Indian classical music and vibrational healing.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light font-semibold mb-1">Atharva Veda</h4>
+            <p class="text-amber-100/75">Wisdom of daily living, healing arts (Ayurveda), peace hymns, and subtle harmony with nature.</p>
+          </div>
+        </div>
+      `,
+      gita: `
+        <h3 class="font-cinzel text-2xl font-bold gold-gradient-text mb-3">The Bhagavad Gita (Song of the Supreme)</h3>
+        <p class="font-sanskrit text-xl text-gold-light mb-1">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</p>
+        <p class="text-sm italic text-amber-200/80 mb-5">“You have a right to perform your prescribed duty, but never to the fruits of action.” — Chapter 2, Verse 47</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">Karma Yoga</h4>
+            <p class="text-amber-100/75">The path of selfless, dedicated action performed without ego or anxiety over outcomes.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">Bhakti Yoga</h4>
+            <p class="text-amber-100/75">The path of pure, unwavering love, gratitude, and surrender to the Divine.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">Jnana Yoga</h4>
+            <p class="text-amber-100/75">The path of illuminated self-inquiry distinguishing the eternal Atman from fleeting appearances.</p>
+          </div>
+        </div>
+      `,
+      upanishads: `
+        <h3 class="font-cinzel text-2xl font-bold gold-gradient-text mb-4">The Upanishads (Vedanta)</h3>
+        <p class="text-amber-100/80 text-sm sm:text-base mb-5 leading-relaxed">
+          The mystical culmination of Vedic thought exploring the ultimate nature of reality — Brahman (Infinite Consciousness) and Atman (the innermost Self).
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <p class="font-sanskrit text-lg text-gold-light">अहं ब्रह्मास्मि</p>
+            <p class="text-xs text-amber-200/70">Aham Brahmasmi — “I am the Infinite Reality.”</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <p class="font-sanskrit text-lg text-gold-light">तत् त्वम् असि</p>
+            <p class="text-xs text-amber-200/70">Tat Tvam Asi — “Thou Art That.”</p>
+          </div>
+        </div>
+      `,
+      mysteries: `
+        <h3 class="font-cinzel text-2xl font-bold gold-gradient-text mb-4">Cosmic Mysteries</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">The Tandava</h4>
+            <p class="text-amber-100/75">Shiva’s eternal cosmic dance inside a ring of fire representing creation, preservation, dissolution, concealment, and grace.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">Samudra Manthana</h4>
+            <p class="text-amber-100/75">The churning of the Cosmic Ocean by Devas and Asuras to awaken Amrita (the nectar of immortality), teaching that inner turbulence precedes enlightenment.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">Maya & Lila</h4>
+            <p class="text-amber-100/75">The universe is veiled by Maya (cosmic illusion) and unfolded as Lila — the joyous, spontaneous creative play of the Supreme.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian/60 border border-gold/25">
+            <h4 class="font-cinzel text-gold-light mb-1">The Mahabharata</h4>
+            <p class="text-amber-100/75">The grand epic of Dharma’s battle containing profound lessons on ethics, destiny, leadership, and inner mastery.</p>
+          </div>
+        </div>
+      `
+    };
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabBox = document.getElementById('scripture-content');
+    function selectTab(name) {
+      tabBox.innerHTML = scriptureContent[name];
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === name;
+        b.className = active
+          ? 'tab-btn btn-divine px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider text-gold-light uppercase'
+          : 'tab-btn px-5 py-2.5 rounded-full font-cinzel text-xs sm:text-sm tracking-wider border border-gold/25 bg-indigoDeep/60 text-amber-100/80 hover:border-gold/60 transition uppercase';
+      });
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => selectTab(b.dataset.tab)));
+    selectTab('vedas');
+
+    /* =========================================================
+       6. 3D TILT EFFECT ON CARDS & TOGGLES
+       ========================================================= */
+    document.addEventListener('mousemove', (e) => {
+      if (document.body.classList.contains('no-3d')) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        if (!inside) {
+          card.style.transform = '';
+          return;
+        }
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateZ(6px)`;
+      });
+    });
+
+    document.getElementById('toggle-3d').addEventListener('click', () => {
+      document.body.classList.toggle('no-3d');
+      const dot = document.getElementById('dot-3d');
+      dot.classList.toggle('bg-gold');
+      dot.classList.toggle('bg-gray-500');
+    });
+
+    /* =========================================================
+       7. WEB AUDIO API — SACRED OM DRONE (Muted by default)
+       ========================================================= */
+    let audioCtx = null, isPlaying = false, gainMaster = null;
+    document.getElementById('toggle-sound').addEventListener('click', () => {
+      const iconOff = document.getElementById('icon-sound-off');
+      const iconOn = document.getElementById('icon-sound-on');
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        gainMaster = audioCtx.createGain();
+        gainMaster.gain.value = 0.0001;
+        gainMaster.connect(audioCtx.destination);
+
+        // Fundamental 136.1 Hz (Om frequency) + gentle fifth + octave
+        [136.1, 204.15, 272.2].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = freq;
+          g.gain.value = i === 0 ? 0.14 : 0.035;
+          osc.connect(g);
+          g.connect(gainMaster);
+          osc.start();
+        });
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isPlaying = !isPlaying;
+      gainMaster.gain.exponentialRampToValueAtTime(isPlaying ? 0.5 : 0.0001, audioCtx.currentTime + 0.6);
+      iconOff.classList.toggle('hidden', isPlaying);
+      iconOn.classList.toggle('hidden', !isPlaying);
+    });
+
+    /* =========================================================
+       8. INTERACTIVE 3D SACRED MANDALA CANVAS
+       ========================================================= */
+    const mCanvas = document.getElementById('mandala-canvas');
+    const mCtx = mCanvas.getContext('2d');
+    let mW, mH;
+    function resizeMandala() {
+      mW = mCanvas.width = mCanvas.clientWidth;
+      mH = mCanvas.height = mCanvas.clientHeight;
+    }
+    window.addEventListener('resize', resizeMandala);
+    resizeMandala();
+
+    let rotX = 0.45, rotY = 0.2, zoom = 1, dragging = false, lastX = 0, lastY = 0;
+    mCanvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('mouseup', () => dragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      rotY += (e.clientX - lastX) * 0.008;
+      rotX += (e.clientY - lastY) * 0.008;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    mCanvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoom = Math.max(0.55, Math.min(1.8, zoom - e.deltaY * 0.001));
+    }, { passive: false });
+    document.getElementById('mandala-reset').addEventListener('click', () => {
+      rotX = 0.45; rotY = 0.2; zoom = 1;
+    });
+
+    function project3D(x, y, z) {
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      let x1 = x * cosY - z * sinY;
+      let z1 = z * cosY + x * sinY;
+      let y1 = y * cosX - z1 * sinX;
+      let z2 = z1 * cosX + y * sinX;
+      const scale = (450 * zoom) / (450 + z2);
+      return { x: mW / 2 + x1 * scale, y: mH / 2 + y1 * scale, scale };
+    }
+
+    const orbitParticles = Array.from({ length: 120 }, (_, i) => ({
+      angle: (i / 120) * Math.PI * 2,
+      radius: 140 + Math.random() * 90,
+      zOff: (Math.random() - 0.5) * 140,
+      speed: 0.004 + Math.random() * 0.006
+    }));
+
+    function drawMandala(t) {
+      mCtx.clearRect(0, 0, mW, mH);
+      if (!dragging) rotY += 0.003;
+
+      // Draw orbiting rings of sacred geometry
+      const rings = [70, 120, 165, 200];
+      rings.forEach((r, idx) => {
+        mCtx.beginPath();
+        const segs = 72;
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const p = project3D(Math.cos(a) * r, Math.sin(a) * r, (idx - 1.5) * 28);
+          if (i === 0) mCtx.moveTo(p.x, p.y);
+          else mCtx.lineTo(p.x, p.y);
+        }
+        mCtx.strokeStyle = idx % 2 === 0 ? 'rgba(245, 197, 66, 0.55)' : 'rgba(255, 140, 0, 0.35)';
+        mCtx.lineWidth = idx === 1 ? 1.8 : 1;
+        mCtx.stroke();
+      });
+
+      // Sri Yantra Interlocking 3D Triangles
+      const drawTri = (r, z, offset, color) => {
+        mCtx.beginPath();
+        for (let i = 0; i < 3; i++) {
+          const a = offset + (i * Math.PI * 2) / 3;
+          const p = project3D(Math.cos(a) * r, Math.sin(a) * r, z);
+          if (i === 0) mCtx.moveTo(p.x, p.y);
+          else mCtx.lineTo(p.x, p.y);
+        }
+        mCtx.closePath();
+        mCtx.strokeStyle = color;
+        mCtx.lineWidth = 1.6;
+        mCtx.stroke();
+      };
+      drawTri(130, 22, -Math.PI / 2, 'rgba(255, 228, 138, 0.85)');
+      drawTri(130, -22, Math.PI / 2, 'rgba(245, 197, 66, 0.85)');
+      drawTri(90, 42, -Math.PI / 2 + t * 0.0004, 'rgba(255, 140, 0, 0.75)');
+      drawTri(90, -42, Math.PI / 2 - t * 0.0004, 'rgba(255, 228, 138, 0.65)');
+
+      // Orbiting golden dust particles
+      orbitParticles.forEach(pt => {
+        pt.angle += pt.speed;
+        const p = project3D(Math.cos(pt.angle) * pt.radius, Math.sin(pt.angle) * pt.radius, pt.zOff);
+        mCtx.beginPath();
+        mCtx.arc(p.x, p.y, 1.8 * p.scale, 0, Math.PI * 2);
+        mCtx.fillStyle = '#ffe48a';
+        mCtx.fill();
+      });
+
+      // Center Bindu Glow
+      const c = project3D(0, 0, 0);
+      const glow = mCtx.createRadialGradient(c.x, c.y, 2, c.x, c.y, 38);
+      glow.addColorStop(0, '#fff7cc');
+      glow.addColorStop(0.4, 'rgba(245, 197, 66, 0.6)');
+      glow.addColorStop(1, 'transparent');
+      mCtx.fillStyle = glow;
+      mCtx.beginPath();
+      mCtx.arc(c.x, c.y, 38, 0, Math.PI * 2);
+      mCtx.fill();
+
+      requestAnimationFrame(drawMandala);
+    }
+    requestAnimationFrame(drawMandala);
+  </script>
+</body>
+</html>
